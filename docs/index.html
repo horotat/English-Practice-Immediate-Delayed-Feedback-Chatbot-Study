@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When should a chatbot correct your English?</title>
+<meta name="description" content="54 students practised English with a chatbot for four weeks. Half got corrections during the chat, half after it. Frontiers in Education, 2026.">
+<meta property="og:title" content="When should a chatbot correct your English?">
+<meta property="og:description" content="Students practised English with a chatbot that corrected them during the chat or after it. Frontiers in Education, 2026.">
+<meta property="og:image" content="https://dev.ali.mk/English-Practice-Immediate-Delayed-Feedback-Chatbot-Study/img/share.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M3 5h26v18H14l-7 6v-6H3z' fill='%231f3fa8'/><path d='M8 14h16' stroke='%23ff6b63' stroke-width='3'/></svg>">
+<style>
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url(fonts/atkinson-hyperlegible-next.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Ali wordmark";src:url(fonts/ali-mk-wordmark.woff2) format("woff2");font-display:swap}
+:root{--pen:#1f3fa8;--ink:#1a2238;--soft:#566080;--line:#d5e3f6;--red:#c9252d;--green:#25730f;--you:#c4dafa;--bot:#ebedf2;--sheet:#f3f7fd;--wrap:70rem}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:400 1.125rem/1.6 "Atkinson Hyperlegible Next",system-ui,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0}
+h1{font-size:clamp(2.5rem,6vw,4.5rem);line-height:1.04;font-weight:700;letter-spacing:-.03em;color:var(--pen);max-width:13ch;text-wrap:balance}
+h2{font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:1.12;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+h3{font-size:1.25rem;line-height:1.35;font-weight:700}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--pen);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:clamp(1.1rem,4vw,2.5rem)}
+.sec{padding-block:clamp(3rem,7vw,5.5rem)}
+del{color:var(--red);text-decoration-thickness:.12em}
+ins{color:var(--green);text-decoration:none;font-weight:700}
+
+/* An exercise book: ruled lines and a red margin */
+.top{background:repeating-linear-gradient(#0000 0 2.44rem,var(--line) 2.44rem 2.5rem) 0 1rem;position:relative}
+.top::before{content:"";position:absolute;inset:0 auto 0 max(.6rem,calc((100% - var(--wrap))/2 + .9rem));width:2px;background:#f2a3a6}
+.top .wrap{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem 4rem;padding-block:clamp(2.5rem,6vw,4.5rem);align-items:start}
+.head{display:grid;gap:1.5rem}
+.head p{font-size:1.25rem;line-height:1.55;max-width:36ch}
+.head p,.head .links{background:#fff;box-shadow:0 0 0 .35rem #fff}
+.links{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;font-weight:700}
+.demo{background:#fff;border:2px solid var(--pen);border-radius:1.1rem;overflow:hidden}
+.when{border:0;margin:0;padding:.9rem 1rem;background:var(--pen);color:#fff}
+.when legend{float:left;width:100%;padding:0 0 .6rem;font-weight:700}
+.when div{clear:both;display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.when label{cursor:pointer}
+.when input{position:absolute;opacity:0}
+.when span{display:block;text-align:center;border:2px solid #fff;border-radius:.6rem;padding:.5rem;font-weight:700;line-height:1.3}
+.when input:checked+span{background:#fff;color:var(--pen)}
+.when input:focus-visible+span{outline:3px solid #ffd166;outline-offset:2px}
+.chat{padding:1rem;display:grid;gap:.65rem;list-style:none;min-height:30rem;align-content:start}
+.chat li{max-width:88%;padding:.6rem .9rem;border-radius:.9rem .9rem .9rem .2rem;background:var(--bot);line-height:1.45;width:fit-content}
+.chat .me{background:var(--you);margin-left:auto;border-radius:.9rem .9rem .2rem .9rem}
+.chat .new{animation:in .25s ease-out}
+.chat .rep{max-width:none;width:100%;background:#fff;border:2px dashed #9fb0d0;border-radius:.6rem}
+.chat .rep b{display:block;margin-bottom:.3rem}
+.chat .rep p+b{margin-top:.7rem}
+.go{display:flex;align-items:center;gap:1rem;padding:0 1rem 1rem}
+.btn{font:700 1.05rem/1.2 "Atkinson Hyperlegible Next",sans-serif;padding:.75rem 1.2rem;border-radius:.6rem;border:2px solid var(--pen);background:var(--pen);color:#fff;cursor:pointer}
+.btn:hover{background:#173189}
+.meter{flex:1;height:.6rem;background:var(--bot);border-radius:1rem;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+.small{font-size:1rem;color:var(--soft)}
+.demo-note{margin-top:.8rem;max-width:52ch;background:#fff}
+@keyframes in{from{opacity:0;transform:translateY(.4rem)}}
+
+.path{display:grid;grid-template-columns:1fr 1.45fr;gap:2.5rem 4rem}
+.path .txt{display:grid;gap:1rem;align-content:start;max-width:44ch}
+.flow{list-style:none;padding:0;display:grid;gap:1.5rem}
+.flow>li,.split>div{position:relative}
+.box{background:var(--sheet);border-radius:.7rem;padding:.9rem 1.15rem;line-height:1.45}
+.box b{display:block}
+.flow>li:not(:last-child)::after{content:"";position:absolute;left:2rem;bottom:-1.5rem;width:3px;height:1.5rem;background:var(--pen)}
+.yn{display:grid;grid-template-columns:1.6fr 1fr;gap:.6rem}
+.yn .side{background:#fff;border:2px solid var(--line);border-radius:.7rem;padding:.9rem 1.1rem;line-height:1.45}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.split .now{background:var(--pen);color:#fff}.split .later{background:var(--you)}
+
+.types{background:var(--sheet)}
+.types h2{margin-bottom:.8rem}
+.types .lead{max-width:60ch;margin-bottom:2rem}
+.said{font-size:1.3rem;margin-bottom:1.6rem}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem 2.5rem}
+.three p{margin-top:.5rem;font-size:1.15rem}
+.three .small{font-size:1rem}
+
+.weeks h2{margin-bottom:.8rem}.weeks .lead{max-width:62ch;margin-bottom:2rem}
+.cal{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem 1.2rem;list-style:none;padding:0}
+.cal h3{margin-bottom:.6rem}
+.cal ol{list-style:none;padding:0;display:grid;gap:.4rem}
+.cal ol li{background:var(--sheet);border-radius:.5rem;padding:.6rem .8rem;line-height:1.35}
+.ends{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:1.6rem}
+.ends p{border-left:4px solid var(--pen);padding:.1rem 0 .1rem 1rem;max-width:46ch}
+
+.res{background:var(--pen);color:#fff}
+.res h2{max-width:22ch;margin-bottom:2.2rem}
+.rgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:2.8rem 4rem}
+.bars{display:grid;gap:.6rem}
+.bars h3{margin-bottom:.4rem}
+.b{display:grid;grid-template-columns:8.5rem 1fr;gap:.9rem;align-items:center}
+.b>div{background:#38559f8f;border-radius:.35rem}
+.b i{display:flex;align-items:center;justify-content:flex-end;height:2.5rem;border-radius:.35rem;background:#fff;color:var(--pen);font-style:normal;font-weight:700;padding-inline:.7rem}
+.b.l i{background:var(--you)}
+.res .small{color:#d3defa}
+.finds{display:grid;gap:1.5rem;align-content:start}
+.finds p{max-width:46ch;margin-top:.2rem}
+.who{grid-column:1/-1}
+.who h3{margin-bottom:.8rem}
+.stack{display:grid;grid-template-columns:40fr 27.3fr 21.8fr 10.9fr;gap:.25rem}
+.stack div{background:#fff;color:var(--pen);padding:.7rem .8rem;border-radius:.35rem;line-height:1.3;font-weight:700;min-width:0}
+.stack div:nth-child(2){background:#e2ebfd}.stack div:nth-child(3){background:var(--you)}.stack div:nth-child(4){background:#a9c6f3}
+.stack span{display:block;font-size:1.4rem}
+
+.use .wrap{display:grid;grid-template-columns:1fr 1.4fr;gap:2.5rem 4rem}
+.use h2{margin-bottom:1rem}
+.use ul{list-style:none;padding:0;display:grid;gap:.9rem}
+pre{background:var(--sheet);border-radius:.6rem;padding:1rem 1.1rem;margin:1rem 0 .8rem;font-size:.86rem;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+footer{border-top:2px solid var(--line);padding-block:2rem;color:var(--soft);font-size:1rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:1.2rem 3rem;align-items:center}
+footer .wrap>div{flex:1 1 24rem}
+footer p{max-width:78ch}footer p+p{margin-top:.6rem}
+.brand{display:inline-flex;align-items:center;gap:.65rem;color:#1c1712;text-decoration:none;font:400 1.75rem/1 "Ali wordmark",Georgia,serif;letter-spacing:.01em}
+.brand svg{overflow:visible;flex:none}
+@media (max-width:58rem){
+ .top .wrap,.path,.rgrid,.use .wrap{grid-template-columns:1fr}
+ .top .wrap>*{min-width:0}
+ .top::before{display:none}
+ .three{grid-template-columns:1fr}.cal{grid-template-columns:1fr 1fr}
+ .chat{min-height:0}
+}
+@media (max-width:36rem){
+ .cal,.ends,.yn,.split{grid-template-columns:1fr}
+ .stack{grid-template-columns:1fr}.stack div{display:flex;justify-content:space-between;align-items:center}
+ .b{grid-template-columns:1fr;gap:.2rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="head">
+   <h1>When should a chatbot correct your English?</h1>
+   <p>For four weeks, university students practised written English with a chatbot called Alex. One group was corrected during the chat. The other saw their mistakes afterwards.</p>
+   <nav class="links" aria-label="Study materials">
+    <a href="https://doi.org/10.3389/feduc.2026.1703664">Read the paper</a>
+    <a href="https://github.com/horotat/English-Practice-Immediate-Delayed-Feedback-Chatbot-Study">Get the code</a>
+    <a href="https://osf.io/m9qgf/">See the data</a>
+   </nav>
+  </div>
+  <div>
+   <div class="demo">
+    <fieldset class="when"><legend>Correct the student</legend><div>
+     <label><input type="radio" name="when" value="now" checked><span>During the chat</span></label>
+     <label><input type="radio" name="when" value="later"><span>After the chat</span></label></div>
+    </fieldset>
+    <ol class="chat" id="chat" aria-live="polite"></ol>
+    <div class="go"><button class="btn" id="next">Send message</button><div class="meter" aria-hidden="true"><i id="bar"></i></div></div>
+   </div>
+   <p class="small demo-note">Based on an example in the paper. The opening question, the closing line and the report are written for this page. In the study, a chat ended after 1,000 characters.</p>
+  </div>
+ </div>
+</header>
+
+<main>
+<section class="sec">
+ <div class="wrap path">
+  <div class="txt">
+   <h2>What happened to each message</h2>
+   <p>The chatbot kept two jobs apart. One set of tools looked for grammar mistakes. GPT-3 only kept the conversation going.</p>
+   <p>Both groups got the same corrections from the same system. The only difference was when they saw them.</p>
+   <p>To keep it simple for the student, the chatbot picked only the first mistake in a message.</p>
+  </div>
+  <ol class="flow">
+   <li><div class="box"><b>The student writes a message</b>Up to 250 characters</div></li>
+   <li class="yn"><div class="box"><b>A T5 model writes a corrected version</b>It also reads the last part of the chat</div><div class="side"><b>No change?</b> GPT-3 just replies</div></li>
+   <li class="yn"><div class="box"><b>The two versions are compared</b>Each mistake gets a grammar category</div><div class="side"><b>Only spelling, nouns or capitals?</b> GPT-3 just replies</div></li>
+   <li><div class="box"><b>The first mistake gets feedback</b>One of three types, chosen at random</div></li>
+   <li class="split"><div class="box now"><b>Immediate group</b>The next message starts with the feedback</div><div class="box later"><b>Delayed group</b>The feedback is saved for a report after the chat</div></li>
+  </ol>
+ </div>
+</section>
+
+<section class="types sec">
+ <div class="wrap">
+  <h2>Three ways to give feedback</h2>
+  <p class="lead">Both groups got a mix of all three. Suppose a student writes:</p>
+  <p class="said">“It is about three woman who helped NASA.”</p>
+  <div class="three">
+   <div><h3>The correct form</h3><p>“You should say: It is about three <ins>women</ins> who helped NASA.”</p></div>
+   <div><h3>The mistake</h3><p>“‘<del>woman</del>’ is incorrect.”</p></div>
+   <div><h3>Both</h3><p>“‘<del>woman</del>’ is wrong. You should say: It is about three <ins>women</ins> who helped NASA.”</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="weeks sec">
+ <div class="wrap">
+  <h2>Twelve chats in four weeks</h2>
+  <p class="lead">Students chatted outside class, on their own devices, at most once a day. They had voted on the topics before the study.</p>
+  <ol class="cal">
+   <li><h3>Week 1: small talk</h3><ol><li>Childhood memories</li><li>Plans for the future</li><li>School and studies</li></ol></li>
+   <li><h3>Week 2: films and series</h3><ol><li>A favourite film or series</li><li>A favourite character</li><li>Films and your own life</li></ol></li>
+   <li><h3>Week 3: social media</h3><ol><li>Favourite platforms</li><li>Taking a break from it</li><li>Staying safe</li></ol></li>
+   <li><h3>Week 4: travelling</h3><ol><li>The last trip</li><li>Culture shock</li><li>Travelling alone</li></ol></li>
+  </ol>
+  <div class="ends">
+   <p><b>Before:</b> questions about background and expectations, and a first chat to meet Alex.</p>
+   <p><b>After:</b> a test with 25 sentences from the student's own chats, and the same questions again.</p>
+  </div>
+ </div>
+</section>
+
+<section class="res sec">
+ <div class="wrap">
+  <h2>Students corrected right away rated chatbots higher</h2>
+  <div class="rgrid">
+   <div class="bars">
+    <h3>Rating of chatbots for language learning, after the study</h3>
+    <div class="b"><span>During the chat</span><div><i style="width:52.1%">3.65</i></div></div>
+    <div class="b l"><span>After the chat</span><div><i style="width:44%">3.08</i></div></div>
+    <p class="small">Average on a scale up to 7. It combines how effective students found chatbots with how they ranked them among other learning tools. Before the study, the groups did not differ significantly.</p>
+   </div>
+   <div class="finds">
+    <div><h3>No clear difference in grammar</h3><p>The two groups did not differ significantly in the final test. The study may have been too small to show a small one.</p></div>
+    <div><h3>Most felt they had learned something</h3><p>39 of the 54 students said they learned some English from chatting with Alex.</p></div>
+   </div>
+   <div class="who">
+    <h3>“Who was Alex to you?”</h3>
+    <div class="stack"><div><span>40%</span>A random person</div><div><span>27%</span>A friend</div><div><span>22%</span>A mobile app</div><div><span>11%</span>A teacher</div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="use sec" id="cite">
+ <div class="wrap">
+  <div>
+   <h2>Use the materials</h2>
+   <ul>
+    <li><a href="https://doi.org/10.3389/feduc.2026.1703664">Open-access paper in Frontiers in Education</a></li>
+    <li><a href="https://github.com/horotat/English-Practice-Immediate-Delayed-Feedback-Chatbot-Study">Code of the web app, with a guide</a></li>
+    <li><a href="https://github.com/horotat/English-Practice-Immediate-Delayed-Feedback-Chatbot-Study/blob/main/materials/scenarios.csv">Topics and opening messages</a></li>
+    <li><a href="https://osf.io/m9qgf/">Anonymised data and analysis on OSF</a></li>
+   </ul>
+  </div>
+  <div>
+   <h2>Cite the paper</h2>
+   <p>Alireza M. Kamelabad, Beatrice Turano, Mattias Lundin and Gabriel Skantze. 2026. Personalized language learning with an LLM chatbot: effects of immediate vs. delayed corrective feedback. <cite>Frontiers in Education</cite> 11, 1703664.</p>
+   <pre id="bib">@article{kamelabad2026,
+  title   = {Personalized language learning with an LLM chatbot: effects of immediate vs. delayed corrective feedback},
+  author  = {{M. Kamelabad}, Alireza and Turano, Beatrice and Lundin, Mattias and Skantze, Gabriel},
+  journal = {Frontiers in Education},
+  volume  = {11},
+  pages   = {1703664},
+  year    = {2026},
+  doi     = {10.3389/feduc.2026.1703664}
+}</pre>
+   <button class="btn" id="copy">Copy BibTeX</button>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+ <a class="brand" href="https://ali.mk/research/"><svg viewBox="70 75 260 260" width="30" height="30" fill="none" stroke-width="24" stroke-linecap="round" aria-hidden="true"><path stroke="#2447c5" d="M85,320 L85,205 A115,115 0 0 1 315,205 L315,320"/><path stroke="#166e5a" d="M128,320 L128,205 A72,72 0 0 1 272,205 L272,320"/><path stroke="#b6401d" d="M171,320 L171,205 A29,29 0 0 1 229,205 L229,320"/></svg><span>ali.mk</span></a>
+ <div><p>By <a href="https://ali.mk">Alireza M. Kamelabad</a>, Beatrice Turano, Mattias Lundin and Gabriel Skantze. KTH Royal Institute of Technology and the University of Trento.</p>
+ <p>This project received funding from the European Union's Horizon 2020 research and innovation programme under the Marie Skłodowska-Curie grant agreement <a href="https://doi.org/10.3030/857897">No. 857897</a>.</p></div>
+</div></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const s1='Of course. Another movie I really likes is Hidden Figures.',
+ s2='It is about three woman who helped NASA in the 1960s to send the man on the Moon.',
+ r1='Interesting. What is this movie about?',
+ r2='That is an incredible movie. The fact that it is based on a true story makes it even more inspiring.';
+const T=[['bot','Do you have another favourite movie?'],
+ ['me',s1],['bot',r1,'“<del>likes</del>” is incorrect. '+r1],
+ ['me',s2],['bot',r2,'“<del>woman</del>” is wrong. You should say: “It is about three <ins>women</ins> who helped NASA in the 1960s to send the man on the Moon.” '+r2],
+ ['bot','Well done! It was nice talking to you.'],
+ ['rep','<b>Something you said that is not correct:</b><p>Another movie I really <del>likes</del> is Hidden Figures.</p><b>Something you said that is not correct, and the correct way to say it:</b><p>It is about three <del>woman</del> <ins>women</ins> who helped NASA in the 1960s to send the man on the Moon.</p>']];
+const stops=[1,3,5,7];let at=0;
+function draw(from){const now=document.querySelector('[name=when]:checked').value==='now',end=stops[at];
+ $('chat').innerHTML=T.slice(0,end).filter(m=>!(now&&m[0]==='rep')).map((m,i)=>`<li class="${m[0]==='bot'?'':m[0]}${i>=from?' new':''}">${now&&m[2]||m[1]}</li>`).join('');
+ $('bar').style.width=[6,38,72,100][at]+'%';$('next').textContent=at===3?'Start again':at===2?'End the chat':'Send message'}
+$('next').onclick=()=>{const f=at===3?0:stops[at];at=(at+1)%4;draw(f)};
+document.querySelectorAll('[name=when]').forEach(r=>r.onchange=()=>draw(99));
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('bib').textContent);$('copy').textContent='Copied'}catch{getSelection().selectAllChildren($('bib'));$('copy').textContent='Selected, now copy it'}setTimeout(()=>$('copy').textContent='Copy BibTeX',2500)};
+at=1;draw(99);
+</script>
+</body>
+</html>
