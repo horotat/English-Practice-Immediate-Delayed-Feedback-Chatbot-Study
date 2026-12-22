@@ -1,19 +1,33 @@
-data/
-__pycache__/
+# Participant data and logs written while the app runs
+/data/
+/logs/
+*.log
 log.txt
 prompt.txt
-.idea/vcs.xml
-.idea/modules.xml
-.idea/misc.xml
-.idea/master_thesis.iml
-.idea/inspectionProfiles/profiles_settings.xml
-templates/.DS_Store
-templates/sentences_form/.DS_Store
-templates/sentences_form/assets/.DS_Store
-templates/sentences_form/assets/bootstrap/.DS_Store
-.DS_Store
+allowed_emails*.csv
+participants*.csv
+# MongoDB exports
+/dump/
+*.bson
+
+# Keys and settings
+.env
+.env.*
+!.env.example
+dev_run.sh
+
+# Python
+__pycache__/
 *.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Drafts
 draft.py
 draft.ipynb
-dev_run.sh
-logs/
+
+# Editors and systems
+.idea/
+.vscode/
+.DS_Store
