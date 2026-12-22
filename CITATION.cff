@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+type: software
+title: "English-Practice-Immediate-Delayed-Feedback-Chatbot-Study"
+authors:
+  - family-names: "M. Kamelabad"
+    given-names: Alireza
+    orcid: "https://orcid.org/0000-0001-7890-936X"
+  - family-names: Turano
+    given-names: Beatrice
+  - family-names: Lundin
+    given-names: Mattias
+  - family-names: Skantze
+    given-names: Gabriel
+    orcid: "https://orcid.org/0000-0002-8579-1790"
+repository-code: "https://github.com/horotat/English-Practice-Immediate-Delayed-Feedback-Chatbot-Study"
+license: CC-BY-4.0
+preferred-citation:
+  type: article
+  title: "Personalized language learning with an LLM chatbot: effects of immediate vs. delayed corrective feedback"
+  authors:
+    - family-names: "M. Kamelabad"
+      given-names: Alireza
+      orcid: "https://orcid.org/0000-0001-7890-936X"
+    - family-names: Turano
+      given-names: Beatrice
+    - family-names: Lundin
+      given-names: Mattias
+    - family-names: Skantze
+      given-names: Gabriel
+      orcid: "https://orcid.org/0000-0002-8579-1790"
+  journal: "Frontiers in Education"
+  volume: 11
+  start: 1703664
+  year: 2026
+  month: 2
+  date-published: 2026-02-24
+  publisher:
+    name: "Frontiers Media SA"
+  doi: 10.3389/feduc.2026.1703664
+  url: "https://doi.org/10.3389/feduc.2026.1703664"
